@@ -1,0 +1,56 @@
+# =============================================================================
+# EmpowerX Backend — Docker Compose Services
+# =============================================================================
+# Usage:
+#   docker-compose up -d          # Start PostgreSQL + Redis
+#   docker-compose down           # Stop services
+#   docker-compose down -v        # Stop + remove volumes (wipes data)
+# =============================================================================
+
+version: "3.9"
+
+services:
+  # ---------------------------------------------------------------------------
+  # PostgreSQL 16 — Primary database
+  # ---------------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: empowerx-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: empowerx
+      POSTGRES_PASSWORD: empowerx_pass
+      POSTGRES_DB: empowerx_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - empowerx_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U empowerx -d empowerx_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---------------------------------------------------------------------------
+  # Redis 7 — Caching, token storage, session management
+  # ---------------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: empowerx-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - empowerx_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    command: redis-server --appendonly yes
+
+volumes:
+  empowerx_pgdata:
+    driver: local
+  empowerx_redis_data:
+    driver: local

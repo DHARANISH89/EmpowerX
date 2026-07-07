@@ -1,0 +1,48 @@
+# .gitignore — EmpowerX SLR
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Data (raw videos are large — track only manifests)
+data/raw/
+data/processed/
+
+# Model artefacts (track only config, not binary weights)
+models/checkpoints/
+models/exports/
+models/logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Pytest
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Frontend dependencies and build artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/test-results/
+frontend/playwright-report/
+
+# Node dependencies in any subproject
+node_modules/
+blockchain/node_modules/

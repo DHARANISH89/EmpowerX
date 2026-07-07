@@ -1,0 +1,20 @@
+{
+  "name": "empowerx-blockchain",
+  "version": "1.0.0",
+  "description": "EmpowerX smart contracts for Flare Network (Coston2 testnet)",
+  "scripts": {
+    "compile": "npx hardhat compile",
+    "test": "npx hardhat test",
+    "deploy:coston2": "npx hardhat run scripts/deploy.js --network coston2",
+    "deploy:local": "npx hardhat run scripts/deploy.js --network localhost",
+    "node": "npx hardhat node"
+  },
+  "devDependencies": {
+    "hardhat": "^2.22.0",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.0.0",
+    "dotenv": "^16.4.0"
+  },
+  "keywords": ["empowerx", "flare", "coston2", "subscription", "solidity"],
+  "license": "MIT"
+}

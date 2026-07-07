@@ -1,0 +1,6 @@
+# Ignore model binaries
+*.tflite
+*.onnx
+*.pth
+*.pb
+*.ckpt

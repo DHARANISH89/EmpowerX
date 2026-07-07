@@ -1,0 +1,8 @@
+{
+  "network": "localhost",
+  "chainId": 31337,
+  "contractAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "deployedAt": "2026-06-12T06:55:43.966Z",
+  "transactionHash": "0xc4282e85cf3c834656de30636030b2f407285be067ff2eef2c4d9db111711f0b"
+}

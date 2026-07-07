@@ -1,0 +1,101 @@
+# =============================================================================
+# EmpowerX — Production Inference Dependencies
+# =============================================================================
+# NO training libraries (torch, torchvision, tensorboard, etc.)
+# Install with:  pip install -r requirements.txt
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# SECTION 1 — Computer Vision & Hand Landmark Extraction
+# Component: inference/landmarks.py
+# WHY: opencv-python-headless decodes webcam frames. mediapipe extracts 21 3D
+#      hand landmarks per frame — the spatial feature fed into the model.
+# ---------------------------------------------------------------------------
+opencv-python-headless>=4.8.0
+mediapipe==0.10.13
+ultralytics>=8.2.0
+faster-whisper>=1.0.0
+sounddevice>=0.4.6
+
+# ---------------------------------------------------------------------------
+# SECTION 2 — Inference Backends (pick ONE — smallest footprint wins)
+# Component: inference/loader.py
+#
+# OPTION A — TFLite (preferred for edge / CPU-only / smallest binary)
+#   pip install tflite-runtime
+#   OR if unavailable: pip install tensorflow
+#
+# OPTION B — ONNX Runtime (GPU-capable, medium footprint)
+#   pip install onnxruntime-gpu   # CUDA
+#   pip install onnxruntime       # CPU-only
+#
+# OPTION C — PyTorch (largest footprint, only if model is .pth)
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# ---------------------------------------------------------------------------
+# Uncomment ONE:
+# tflite-runtime>=2.14.0
+# onnxruntime-gpu>=1.16.0
+# torch>=2.1.0
+
+# ---------------------------------------------------------------------------
+# SECTION 3 — Backend Framework
+# Component: backend/app/main.py
+# WHY: FastAPI serves the REST API and WebSocket translation stream.
+#      Uvicorn is the ASGI server. python-multipart handles file uploads.
+#      websockets enables the real-time video stream endpoint.
+# ---------------------------------------------------------------------------
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+websockets>=12.0
+
+# ---------------------------------------------------------------------------
+# SECTION 4 — Database & Cache
+# Component: backend/app/core/database.py
+# WHY: asyncpg for PostgreSQL, redis for session / rate-limit caching.
+# ---------------------------------------------------------------------------
+asyncpg>=0.29.0
+redis>=5.0.0
+
+# ---------------------------------------------------------------------------
+# SECTION 5 — Blockchain
+# Component: backend/app/services/blockchain_service.py
+# WHY: web3.py interfaces with Flare Coston2 Testnet.
+# ---------------------------------------------------------------------------
+web3>=6.11.0
+
+# ---------------------------------------------------------------------------
+# SECTION 6 — Utilities
+# WHY: numpy for array math, Pillow for image decoding, PyYAML for config.
+# ---------------------------------------------------------------------------
+numpy>=1.26.0
+Pillow>=10.0.0
+PyYAML>=6.0.1
+
+# ---------------------------------------------------------------------------
+# SECTION 7 — Development / QA
+# WHY: pytest for backend tests, black / flake8 for formatting.
+# ---------------------------------------------------------------------------
+pytest>=7.4.0
+black>=23.9.0
+flake8>=6.1.0
+#      onnxruntime-gpu validates the exported ONNX graph on GPU before
+#      converting further. ai-edge-torch is Google's official bridge that
+#      converts ONNX → TFLite via the ai-edge litert runtime, enabling
+#      INT8 quantization for Raspberry Pi / Android / edge deployment.
+#      opset 17 is required for modern op coverage.
+# -----------------------------------------------------------------------------
+onnx>=1.15.0
+onnxruntime-gpu>=1.16.0
+ai-edge-torch>=0.1.0
+
+# -----------------------------------------------------------------------------
+# SECTION 8 — Development / Quality Assurance
+# Component: CI, local linting, test suite
+# WHY: pytest runs the unit and integration test suite under tests/.
+#      black enforces consistent PEP-8 formatting (line-length 88).
+#      flake8 catches unused imports and style violations pre-commit.
+# -----------------------------------------------------------------------------
+pytest>=7.4.0
+black>=23.9.0
+flake8>=6.1.0
